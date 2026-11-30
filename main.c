@@ -1,29 +1,33 @@
+
 #include <stdio.h>
 
-#define NUM 10
+#define SIZE 10
 
 int main(void)
 {
-    int i;
-    int data[NUM];
-    int max = 0;
-    int min = 0;
-    scanf("%d", &data[0]);
-    for (i = 1; i < NUM; i++)
+    int values[SIZE];
+    int maximum;
+    int minimum;
+    int position;
+
+    if (scanf("%d", &values[0]) != 1)
+        return 0;
+
+    maximum = minimum = values[0];
+
+    for (position = 1; position < SIZE; position++)
     {
-        scanf(",%d", &data[i]);
+        if (scanf(",%d", &values[position]) != 1)
+            return 0;
+
+        if (values[position] < minimum)
+            minimum = values[position];
+
+        if (values[position] > maximum)
+            maximum = values[position];
     }
-    for (i = 0; i < NUM; i++)
-    {
-        if (data[i] > max)
-        {
-            max = data[i];
-        }
-        if (data[i] < min)
-        {
-            min = data[i];
-        }
-    }
-    printf("%d,%d", max, min);
+
+    printf("%d,%d\n", maximum, minimum);
+
     return 0;
 }
